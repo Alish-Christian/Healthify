@@ -29,12 +29,6 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
 
-  const fillDemoUser = () => {
-    setLoginEmail('demo@healthify.com');
-    setLoginPassword('password123');
-    toast.info('Filled Demo Account credentials');
-  };
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!loginEmail || !loginPassword) {
@@ -128,9 +122,6 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
                   </span>
                   <span className="text-muted-foreground">demo@healthify.com / password123</span>
                 </div>
-                <Button type="button" variant="outline" size="sm" onClick={fillDemoUser} className="h-7 text-[11px] font-semibold">
-                  Auto Fill
-                </Button>
               </div>
 
               <form onSubmit={handleLogin} className="space-y-4">

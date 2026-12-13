@@ -59,7 +59,7 @@ export async function withScanAccess(
     (creditUserId !== userId ? await profiles.findOne({ userId: creditUserId }) : null);
   const hasSavedProfile = storedProfile?.profileCompleted === true;
   const profile = storedProfile ? (storedProfile as unknown as UserProfile) : DEFAULT_SCAN_PROFILE;
-  const credits = db.collection('scanCredits');
+  const credits = db.collection<{ _id: string; count: number }>('scanCredits');
   let reserved = false;
   let creditsRemaining: number | undefined;
 
