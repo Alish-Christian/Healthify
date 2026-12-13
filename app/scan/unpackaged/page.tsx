@@ -273,8 +273,8 @@ export default function UnpackagedScanPage() {
           Our Vision AI identifies dish name, ingredient breakdown, portion size, and profile safety score.
         </p>
 
-        <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" />
-        <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
+        <input id="meal-camera-input" name="mealCameraImage" ref={cameraInputRef} type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" />
+        <input id="meal-upload-input" name="mealImage" ref={fileInputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
       </Card>
 
       {/* OPTIONAL MANUAL DISH NAME INPUT */}
@@ -292,6 +292,8 @@ export default function UnpackagedScanPage() {
           <Card className="p-5 mt-3 border-border shadow-sm text-left animate-slide-up">
             <div className="flex gap-2">
               <Input
+                id="dish-name"
+                name="foodName"
                 value={foodName}
                 onChange={(e) => setFoodName(e.target.value)}
                 placeholder="e.g. Grilled Chicken Salad, Paneer Butter Masala..."

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
-import { hashPassword, createToken, ensureDemoUserAndMigrate } from '@/lib/auth';
+import { hashPassword, ensureDemoUserAndMigrate } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
@@ -41,24 +41,10 @@ export async function POST(req: Request) {
 
     await db.collection('users').insertOne(userDoc);
 
-    const token = createToken(userId, cleanEmail);
-
-    const res = NextResponse.json({
-      ok: true,
-      user: { userId, email: cleanEmail, name: name.trim() },
-      profile: null,
-      token,
-    });
-
-    res.cookies.set('healthify_token', token, {
-      httpOnly: false,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60,
-      path: '/',
-    });
-
-    return res;
+    return NextResponse.json(
+      { ok: true, message: 'Account registered successfully. Please sign in.' },
+      { status: 201 },
+    );
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Registration failed';
     return NextResponse.json({ error: msg }, { status: 500 });

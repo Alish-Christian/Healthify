@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useProfile } from '@/components/profile-context';
 import { AuthModal } from '@/components/auth-modal';
 import { NotificationsDrawer, type AINotification } from '@/components/notifications-drawer';
@@ -31,6 +31,7 @@ const links = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { user, profile, targets, authModalOpen, setAuthModalOpen, loginUser, logoutUser } = useProfile();
   const [open, setOpen] = useState(false);
   const [modalTab, setModalTab] = useState<'login' | 'register'>('login');
@@ -45,6 +46,13 @@ export function Navbar() {
     setModalTab('register');
     setAuthModalOpen(true);
   };
+
+  const handleAuthSuccess = (data: Parameters<typeof loginUser>[0]) => {
+    loginUser(data);
+    if (data.profile?.profileCompleted !== true) router.push('/profile');
+  };
+
+  const displayName = profile?.name || user?.name || 'User';
 
   useEffect(() => {
     const meals = readLocalMeals();
@@ -89,20 +97,20 @@ export function Navbar() {
           {/* AI Notifications Drawer Widget */}
           <NotificationsDrawer notifications={notifications} />
 
-          {user || profile ? (
+          {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="gap-2 rounded-full border-primary/30 px-4 h-10 shadow-xs hover:border-primary">
                   <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold shadow-xs">
-                    {(user?.name || profile?.name || 'U').charAt(0).toUpperCase()}
+                    {displayName.charAt(0).toUpperCase()}
                   </div>
-                  <span className="font-bold text-sm">{user?.name || profile?.name || 'User'}</span>
+                  <span className="font-bold text-sm">{displayName}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-60 rounded-xl p-2 shadow-xl border-2 border-primary/20">
                 <DropdownMenuLabel className="font-normal px-3 py-2">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-bold leading-none">{user?.name || profile?.name || 'User'}</p>
+                    <p className="text-sm font-bold leading-none">{displayName}</p>
                     <p className="text-xs leading-none text-muted-foreground truncate">{user?.email || 'MongoDB Synced'}</p>
                   </div>
                 </DropdownMenuLabel>
@@ -172,9 +180,9 @@ export function Navbar() {
               );
             })}
             <div className="pt-4 border-t border-border/60 mt-2">
-              {user || profile ? (
+              {user ? (
                 <Button variant="outline" onClick={logoutUser} className="w-full justify-start gap-2 text-destructive text-sm font-bold h-11">
-                  <LogOut className="h-4 w-4" /> Sign Out ({user?.name || profile?.name})
+                  <LogOut className="h-4 w-4" /> Sign Out ({displayName})
                 </Button>
               ) : (
                 <div className="grid grid-cols-2 gap-3">
@@ -190,7 +198,7 @@ export function Navbar() {
       <AuthModal
         open={authModalOpen}
         onOpenChange={setAuthModalOpen}
-        onSuccess={loginUser}
+        onSuccess={handleAuthSuccess}
         defaultTab={modalTab}
       />
     </header>

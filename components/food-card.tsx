@@ -65,7 +65,7 @@ export function FoodCard({
     healthCheckin.customSymptoms
   );
 
-  const verdict = VERDICT_CONFIG[analysis.verdict];
+  const verdict = VERDICT_CONFIG[analysis.verdict] ?? VERDICT_CONFIG.moderate;
   const VerdictIcon = verdict.icon;
   const calPct = targets ? Math.min(100, (analysis.facts.calories / targets.calories) * 100) : 0;
   const fatPct = targets ? Math.min(100, (analysis.facts.fat / targets.fat) * 100) : 0;

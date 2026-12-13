@@ -231,6 +231,8 @@ export function ScanAIAssistant({
                 Wrong food name? Type the correct food name below:
               </label>
               <Input
+                id="scan-assistant-correction"
+                name="correctedFoodName"
                 value={correctedName}
                 onChange={(e) => setCorrectedName(e.target.value)}
                 placeholder={`e.g. Paneer Butter Masala (was: ${analysis.name})`}
@@ -321,6 +323,8 @@ export function ScanAIAssistant({
           className="flex gap-2"
         >
           <Input
+            id="scan-assistant-question"
+            name="question"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={`Ask AI anything about ${analysis.name}...`}

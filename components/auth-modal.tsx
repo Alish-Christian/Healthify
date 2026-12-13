@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
@@ -28,6 +28,10 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
+
+  useEffect(() => {
+    if (open) setTab(defaultTab);
+  }, [open, defaultTab]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,9 +84,10 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
       if (!res.ok) {
         throw new Error(data.error || 'Registration failed');
       }
-      toast.success(`Account created successfully! Welcome, ${data.user.name}.`);
-      onSuccess(data);
-      onOpenChange(false);
+      toast.success(data.message || 'Account registered successfully. Please sign in.');
+      setLoginEmail(regEmail.trim().toLowerCase());
+      setLoginPassword('');
+      setTab('login');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to create account');
     } finally {

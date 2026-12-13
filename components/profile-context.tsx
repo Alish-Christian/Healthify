@@ -82,6 +82,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       refreshRequestId.current += 1;
       setUser(data.user);
       setToken(data.token);
+      setLoading(false);
       if (typeof window !== 'undefined') {
         localStorage.setItem(USER_CACHE_KEY, JSON.stringify(data.user));
         localStorage.setItem(TOKEN_CACHE_KEY, data.token);
