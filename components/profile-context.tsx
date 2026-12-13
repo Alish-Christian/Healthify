@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback, useRef } from 'react';
 import type { UserProfile, NutritionTargets } from '@/lib/nutrition';
 import { calculateTargets } from '@/lib/nutrition';
 import { getAnonymousUserId } from '@/lib/anonymous-user';
@@ -69,6 +69,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [token, setToken] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const refreshRequestId = useRef(0);
 
   const applyProfile = useCallback((p: UserProfile | null) => {
     setProfile(p);
@@ -78,6 +79,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
 
   const loginUser = useCallback(
     (data: { user: UserSession; profile: UserProfile | null; token: string }) => {
+      refreshRequestId.current += 1;
       setUser(data.user);
       setToken(data.token);
       if (typeof window !== 'undefined') {
@@ -99,6 +101,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   );
 
   const logoutUser = useCallback(async () => {
+    refreshRequestId.current += 1;
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
     } catch {}
@@ -114,6 +117,9 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refresh = useCallback(async () => {
+    const requestId = ++refreshRequestId.current;
+    const isCurrentRequest = () => requestId === refreshRequestId.current;
+
     try {
       const activeToken = token || readCachedToken();
       if (!activeToken) {
@@ -122,6 +128,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
           headers: { 'x-anonymous-id': getAnonymousUserId() },
         });
         const data = await res.json();
+        if (!isCurrentRequest()) return;
         if (!res.ok) throw new Error(data.error || 'Failed to load profile');
         if (data.profile) {
           const { _id, _v, userId, updatedAt, ...clean } = data.profile;
@@ -143,6 +150,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
 
       const res = await fetch('/api/auth/me', { headers });
       const data = await res.json();
+      if (!isCurrentRequest()) return;
 
       if (data.user) {
         setUser(data.user);
@@ -169,6 +177,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       } else if (data.user) {
         const profRes = await fetch('/api/profile', { headers });
         const profData = await profRes.json();
+        if (!isCurrentRequest()) return;
         if (profData.profile) {
           const { _id, _v, userId, updatedAt, ...clean } = profData.profile;
           applyProfile({
@@ -183,7 +192,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     } catch {
       // keep cached profile
     } finally {
-      setLoading(false);
+      if (isCurrentRequest()) setLoading(false);
     }
   }, [token, applyProfile]);
 
