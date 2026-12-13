@@ -34,3 +34,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+#need to ignore
+netlify.toml
+/.bolt
+/.vscode
