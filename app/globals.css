@@ -77,6 +77,11 @@
   }
 }
 
+.password-toggle-input::-ms-reveal,
+.password-toggle-input::-ms-clear {
+  display: none;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

@@ -147,7 +147,7 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
                       id="login-password"
                       type={showLoginPassword ? 'text' : 'password'}
                       placeholder="••••••••"
-                      className="pl-9 pr-10"
+                      className="password-toggle-input pl-9 pr-10"
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       required
@@ -213,7 +213,7 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
                       id="reg-password"
                       type={showRegPassword ? 'text' : 'password'}
                       placeholder="At least 6 characters"
-                      className="pl-9 pr-10"
+                      className="password-toggle-input pl-9 pr-10"
                       value={regPassword}
                       onChange={(e) => setRegPassword(e.target.value)}
                       required
