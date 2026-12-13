@@ -33,7 +33,11 @@ export async function POST(req: Request) {
       );
     }
 
-    const profile = await db.collection('profiles').findOne({ userId: user.userId });
+    const profiles = db.collection('profiles');
+    let profile = await profiles.findOne({ userId: user.userId });
+    if (!profile && typeof user.anonymousUserId === 'string') {
+      profile = await profiles.findOne({ userId: user.anonymousUserId });
+    }
 
     const token = createToken(user.userId, cleanEmail);
 

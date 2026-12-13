@@ -122,7 +122,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     const isCurrentRequest = () => requestId === refreshRequestId.current;
 
     try {
-      const activeToken = token || readCachedToken();
+      const activeToken = readCachedToken();
       if (!activeToken) {
         setUser(null);
         const res = await fetch('/api/profile', {
@@ -149,9 +149,10 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         Authorization: `Bearer ${activeToken}`,
       };
 
-      const res = await fetch('/api/auth/me', { headers });
+      const res = await fetch('/api/auth/me', { headers, cache: 'no-store' });
       const data = await res.json();
       if (!isCurrentRequest()) return;
+      if (!res.ok) throw new Error(data.error || 'Failed to load account');
 
       if (data.user) {
         setUser(data.user);
@@ -195,7 +196,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     } finally {
       if (isCurrentRequest()) setLoading(false);
     }
-  }, [token, applyProfile]);
+  }, [applyProfile]);
 
   const saveProfile = async (p: UserProfile) => {
     const activeToken = token || readCachedToken();
