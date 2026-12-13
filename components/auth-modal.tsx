@@ -6,7 +6,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Leaf, LogIn, UserPlus, Lock, Mail, User, Loader2, KeyRound } from 'lucide-react';
+import { Leaf, LogIn, UserPlus, Lock, Mail, User, Loader2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { getAnonymousUserId } from '@/lib/anonymous-user';
 
@@ -24,10 +24,12 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
   // Form states
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
 
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
+  const [showRegPassword, setShowRegPassword] = useState(false);
 
   useEffect(() => {
     if (open) setTab(defaultTab);
@@ -120,15 +122,6 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
             </TabsList>
 
             <TabsContent value="login">
-              <div className="mb-4 p-3 rounded-xl bg-secondary/50 border border-border text-xs flex items-center justify-between">
-                <div>
-                  <span className="font-semibold block text-foreground flex items-center gap-1">
-                    <KeyRound className="h-3.5 w-3.5 text-primary" /> Legacy Data Account
-                  </span>
-                  <span className="text-muted-foreground">demo@healthify.com / password123</span>
-                </div>
-              </div>
-
               <form onSubmit={handleLogin} className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="login-email">Email Address</Label>
@@ -152,13 +145,23 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
                     <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="login-password"
-                      type="password"
+                      type={showLoginPassword ? 'text' : 'password'}
                       placeholder="••••••••"
-                      className="pl-9"
+                      className="pl-9 pr-10"
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       required
                     />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2"
+                      onClick={() => setShowLoginPassword((visible) => !visible)}
+                      aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </Button>
                   </div>
                 </div>
 
@@ -208,13 +211,23 @@ export function AuthModal({ open, onOpenChange, onSuccess, defaultTab = 'login' 
                     <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="reg-password"
-                      type="password"
+                      type={showRegPassword ? 'text' : 'password'}
                       placeholder="At least 6 characters"
-                      className="pl-9"
+                      className="pl-9 pr-10"
                       value={regPassword}
                       onChange={(e) => setRegPassword(e.target.value)}
                       required
                     />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2"
+                      onClick={() => setShowRegPassword((visible) => !visible)}
+                      aria-label={showRegPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showRegPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </Button>
                   </div>
                 </div>
 
