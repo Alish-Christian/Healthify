@@ -21,7 +21,7 @@ const FoodCard = dynamic(
 );
 
 export default function UnpackagedScanPage() {
-  const { profile, targets, token } = useProfile();
+  const { profile, targets, token, loading: profileLoading } = useProfile();
   const router = useRouter();
   const [foodName, setFoodName] = useState('');
   const [analysis, setAnalysis] = useState<FoodAnalysis | null>(null);
@@ -195,7 +195,7 @@ export default function UnpackagedScanPage() {
             <p className="text-sm text-muted-foreground mt-0.5">
               Snap or upload a photo of any home-cooked dish or meal. AI identifies ingredients, estimates calories, and checks your daily budget.
             </p>
-            {profile?.profileCompleted !== true && (
+            {!profileLoading && profile?.profileCompleted !== true && (
               <p className="text-xs text-muted-foreground mt-1">
                 You can scan 5 foods for free. <Link href="/profile" className="text-primary underline">Save your profile</Link> for unlimited scans.
               </p>

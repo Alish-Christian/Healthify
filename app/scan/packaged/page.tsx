@@ -40,7 +40,7 @@ function isUsableLabelOcr(text: string): boolean {
 }
 
 export default function PackagedScanPage() {
-  const { profile, targets, token } = useProfile();
+  const { profile, targets, token, loading: profileLoading } = useProfile();
   const router = useRouter();
   const [barcode, setBarcode] = useState('');
   const [ingredientText, setIngredientText] = useState('');
@@ -227,7 +227,7 @@ export default function PackagedScanPage() {
             <p className="text-sm text-muted-foreground mt-0.5">
               Scan barcodes, take photos of ingredient labels, or paste ingredients to check for harmful additives.
             </p>
-            {profile?.profileCompleted !== true && (
+            {!profileLoading && profile?.profileCompleted !== true && (
               <p className="text-xs text-muted-foreground mt-1">
                 You can scan 5 foods for free. <Link href="/profile" className="text-primary underline">Save your profile</Link> for unlimited scans.
               </p>

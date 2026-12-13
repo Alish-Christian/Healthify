@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
 export function ProfileBanner() {
-  const { profile } = useProfile();
-  if (profile?.profileCompleted === true) return null;
+  const { profile, loading } = useProfile();
+  if (loading || profile?.profileCompleted === true) return null;
 
   return (
     <div className="mt-6 flex flex-col items-center gap-2">
